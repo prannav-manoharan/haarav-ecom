@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HAARAV | Premium Shopping Experience</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #080b12;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        :root {
+            --primary: #a3ff5f;
+            --secondary: #b8ff85;
+            --dark: #080b12;
+            --card: #111722;
+            --muted: #929aaa;
+        }
+
+        /* PRELOADER */
+
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #080b12;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .7s;
+        }
+
+        #loader h1 {
+            font-family: 'Outfit';
+            color: var(--primary);
+            font-size: 45px;
+            letter-spacing: 8px;
+            animation: pulse 1s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { opacity: .3; transform: scale(.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            padding: 22px 7%;
+            background: rgba(8,11,18,.75);
+            backdrop-filter: blur(20px);
+            transition: .4s;
+        }
+
+        .navbar.scrolled {
+            padding: 13px 7%;
+            background: rgba(8,11,18,.96);
+            box-shadow: 0 5px 30px rgba(0,0,0,.3);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-family: 'Outfit';
+            font-size: 29px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .navbar-brand span {
+            color: var(--primary);
+        }
+
+        .nav-link {
+            color: #c4cbd5 !important;
+            margin: 0 12px;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        .nav-icons {
+            display: flex;
+            gap: 23px;
+            align-items: center;
+        }
+
+        .nav-icons i {
+            cursor: pointer;
+            font-size: 18px;
+            transition: .3s;
+        }
+
+        .nav-icons i:hover {
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .cart-count {
+            background: var(--primary);
+            color: black;
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 50%;
+            position: relative;
+            top: -12px;
+            left: -7px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 100vh;
+            padding: 150px 8% 80px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background:
+                radial-gradient(circle at 80% 50%, rgba(163,255,95,.12), transparent 35%),
+                #080b12;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: slideUp 1s ease;
+        }
+
+        .hero-tag {
+            color: var(--primary);
+            border: 1px solid rgba(163,255,95,.4);
+            display: inline-block;
+            padding: 9px 17px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 {
+            font-family: 'Outfit';
+            font-size: clamp(48px, 7vw, 88px);
+            line-height: 1.05;
+            font-weight: 800;
+        }
+
+        .hero h1 span {
+            color: var(--primary);
+        }
+
+        .hero p {
+            color: var(--muted);
+            max-width: 480px;
+            margin: 25px 0 35px;
+            line-height: 1.8;
+        }
+
+        .primary-btn {
+            background: var(--primary);
+            color: #080b12;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 7px;
+            font-weight: 700;
+            transition: .4s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .primary-btn:hover {
+            background: white;
+            color: black;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(163,255,95,.2);
+        }
+
+        .secondary-btn {
+            color: white;
+            border: 1px solid #454b57;
+            padding: 15px 30px;
+            border-radius: 7px;
+            text-decoration: none;
+            margin-left: 12px;
+            transition: .3s;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .hero-image {
+            position: relative;
+            animation: float 5s ease-in-out infinite;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 540px;
+            filter: drop-shadow(0 30px 50px rgba(163,255,95,.12));
+            border-radius: 20px;
+        }
+
+        @keyframes float {
+            0%,100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* STATS */
+
+        .stats {
+            padding: 55px 8%;
+            background: #101621;
+            border-top: 1px solid #202938;
+            border-bottom: 1px solid #202938;
+        }
+
+        .stat-item h2 {
+            font-family: 'Outfit';
+            font-size: 38px;
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        .stat-item p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* COMMON */
+
+        section {
+            padding: 100px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .section-heading small {
+            color: var(--primary);
+            letter-spacing: 3px;
+            font-weight: 700;
+        }
+
+        .section-heading h2 {
+            font-family: 'Outfit';
+            font-size: clamp(35px, 5vw, 50px);
+            font-weight: 800;
+            margin-top: 12px;
+        }
+
+        .section-heading p {
+            color: var(--muted);
+            margin-top: 15px;
+        }
+
+        /* CATEGORIES */
+
+        .category-card {
+            background: var(--card);
+            padding: 35px 20px;
+            text-align: center;
+            border-radius: 15px;
+            transition: .4s;
+            border: 1px solid #202938;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            background: #18212d;
+        }
+
+        .category-card i {
+            font-size: 38px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .category-card h5 {
+            font-weight: 700;
+        }
+
+        .category-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* PRODUCTS */
+
+        .products-section {
+            background: #0c111a;
+        }
+
+        .product-card {
+            background: var(--card);
+            border: 1px solid #202938;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .4s;
+            height: 100%;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: translateY(-12px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0,0,0,.3);
+        }
+
+        .product-image {
+            height: 250px;
+            background: #18212d;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .6s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-info {
+            padding: 22px;
+        }
+
+        .product-info h5 {
+            font-weight: 700;
+        }
+
+        .product-info p {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .price {
+            color: var(--primary);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .old-price {
+            color: #707989;
+            text-decoration: line-through;
+            font-size: 14px;
+            margin-left: 7px;
+        }
+
+        .add-cart {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 11px;
+            border-radius: 6px;
+            margin-top: 15px;
+            transition: .3s;
+            font-weight: 600;
+        }
+
+        .add-cart:hover {
+            background: var(--primary);
+            color: black;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: var(--primary);
+            color: black;
+            font-size: 11px;
+            font-weight: 800;
+            padding: 7px 12px;
+            border-radius: 30px;
+            z-index: 2;
+        }
+
+        /* PROMO */
+
+        .promo {
+            padding: 90px 8%;
+            background:
+                linear-gradient(90deg, rgba(8,11,18,.95), rgba(8,11,18,.5)),
+                url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600')
+                center/cover;
+        }
+
+        .promo h2 {
+            font-family: 'Outfit';
+            font-size: clamp(35px, 5vw, 60px);
+            font-weight: 800;
+        }
+
+        .promo h2 span {
+            color: var(--primary);
+        }
+
+        /* TESTIMONIALS */
+
+        .testimonial-card {
+            background: var(--card);
+            border: 1px solid #202938;
+            padding: 30px;
+            border-radius: 15px;
+            transition: .3s;
+            height: 100%;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary);
+        }
+
+        .stars {
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .testimonial-card p {
+            color: #adb6c4;
+            line-height: 1.8;
+        }
+
+        .customer {
+            margin-top: 25px;
+            font-weight: 700;
+        }
+
+        /* NEWSLETTER */
+
+        .newsletter {
+            background: #111a25;
+            text-align: center;
+        }
+
+        .newsletter input {
+            background: #080b12;
+            border: 1px solid #354052;
+            color: white;
+            padding: 16px;
+            border-radius: 7px;
+            width: 100%;
+            max-width: 400px;
+            outline: none;
+        }
+
+        .newsletter input:focus {
+            border-color: var(--primary);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #06090f;
+            padding: 70px 8% 25px;
+        }
+
+        footer h3 {
+            font-family: 'Outfit';
+            font-weight: 800;
+        }
+
+        footer h3 span {
+            color: var(--primary);
+        }
+
+        footer p, footer a {
+            color: var(--muted);
+            font-size: 14px;
+            text-decoration: none;
+            line-height: 2;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        .social-icons i {
+            width: 40px;
+            height: 40px;
+            border: 1px solid #333d4b;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 8px;
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .social-icons i:hover {
+            background: var(--primary);
+            color: black;
+            border-color: var(--primary);
+        }
+
+        /* REVEAL ANIMATION */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all .9s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* SEARCH */
+
+        #searchBox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.95);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #searchBox input {
+            width: 70%;
+            max-width: 600px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid var(--primary);
+            padding: 15px;
+            color: white;
+            font-size: 25px;
+            outline: none;
+        }
+
+        #closeSearch {
+            position: absolute;
+            top: 40px;
+            right: 50px;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* CART */
+
+        .offcanvas {
+            background: #101621;
+            color: white;
+        }
+
+        .cart-item {
+            border-bottom: 1px solid #303b4a;
+            padding: 15px 0;
+        }
+
+        .cart-item button {
+            background: none;
+            border: none;
+            color: #ff7373;
+        }
+
+        .cart-total {
+            color: var(--primary);
+            font-size: 25px;
+            font-weight: 800;
+        }
+
+        /* TOAST */
+
+        .toast-message {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--primary);
+            color: black;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 700;
+            z-index: 5000;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: .4s;
+            pointer-events: none;
+        }
+
+        .toast-message.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* BACK TO TOP */
+
+        #topBtn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: var(--primary);
+            color: black;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            display: none;
+            z-index: 100;
+        }
+
+        @media(max-width: 768px) {
+
+            .hero {
+                padding-top: 140px;
+                text-align: center;
+            }
+
+            .hero-image {
+                margin-top: 50px;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .navbar {
+                padding: 15px 5%;
+            }
+
+            section {
+                padding: 75px 5%;
+            }
+
+            .secondary-btn {
+                display: inline-block;
+                margin: 15px 0 0;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- PRELOADER -->
+
+    <div id="loader">
+        <h1>HAARAV.</h1>
+    </div>
+
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+
+        <div class="container-fluid">
+
+            <a class="navbar-brand" href="#">HAA<span>RAV.</span></a>
+
+            <button class="navbar-toggler bg-light" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarNav">
+
+                <span class="navbar-toggler-icon"></span>
+
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+
+                <ul class="navbar-nav mx-auto">
+
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#categories">Categories</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+
+                    <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+
+                </ul>
+
+                <div class="nav-icons">
+
+                    <i class="fas fa-search" id="searchIcon"></i>
+
+                    <i class="fas fa-shopping-bag"
+                       data-bs-toggle="offcanvas"
+                       data-bs-target="#cartPanel"></i>
+
+                    <span class="cart-count" id="cartCount">0</span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+    <!-- SEARCH -->
+
+    <div id="searchBox">
+
+        <i class="fas fa-times" id="closeSearch"></i>
+
+        <input type="text" id="searchInput" placeholder="Search products...">
+
+    </div>
+
+
+    <!-- HERO -->
+
+    <section class="hero" id="home">
+
+        <div class="container-fluid">
+
+            <div class="row align-items-center">
+
+                <div class="col-lg-6 hero-content">
+
+                    <div class="hero-tag">
+                        ✦ THE FUTURE OF SHOPPING
+                    </div>
+
+                    <h1>
+                        Elevate Your <br>
+                        Lifestyle With <br>
+                        <span>Something New.</span>
+                    </h1>
+
+                    <p>
+                        Discover a world of premium products, exceptional
+                        quality and unforgettable experiences.
+                        Shopping made smarter, simpler and better.
+                    </p>
+
+                    <a href="#products" class="primary-btn">
+                        Explore Collection <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="#categories" class="secondary-btn">
+                        Discover More
+                    </a>
+
+                </div>
+
+                <div class="col-lg-6 hero-image text-center">
+
+                    <img
+                    src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=900"
+                    alt="Premium product">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+
+    <div class="stats">
+
+        <div class="row text-center">
+
+            <div class="col-6 col-md-3 stat-item">
+                <h2>10K+</h2>
+                <p>Happy Customers</p>
+            </div>
+
+            <div class="col-6 col-md-3 stat-item">
+                <h2>500+</h2>
+                <p>Premium Products</p>
+            </div>
+
+            <div class="col-6 col-md-3 stat-item">
+                <h2>25+</h2>
+                <p>Product Categories</p>
+            </div>
+
+            <div class="col-6 col-md-3 stat-item">
+                <h2>4.9★</h2>
+                <p>Customer Rating</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CATEGORIES -->
+
+    <section id="categories">
+
+        <div class="section-heading reveal">
+
+            <small>EXPLORE OUR WORLD</small>
+
+            <h2>Shop By Category</h2>
+
+            <p>Everything you need, all in one place.</p>
+
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-6 col-lg-3 reveal">
+
+                <div class="category-card">
+
+                    <i class="fas fa-headphones"></i>
+
+                    <h5>Electronics</h5>
+
+                    <p>Modern technology</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-3 reveal">
+
+                <div class="category-card">
+
+                    <i class="fas fa-shirt"></i>
+
+                    <h5>Fashion</h5>
+
+                    <p>Style your lifestyle</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-3 reveal">
+
+                <div class="category-card">
+
+                    <i class="fas fa-couch"></i>
+
+                    <h5>Home Living</h5>
+
+                    <p>Beautiful interiors</p>
+
+                </div>
+
+            </div>
+
+            <div class="col-6 col-lg-3 reveal">
+
+                <div class="category-card">
+
+                    <i class="fas fa-clock"></i>
+
+                    <h5>Accessories</h5>
+
+                    <p>Details that matter</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- PRODUCTS -->
+
+    <section class="products-section" id="products">
+
+        <div class="section-heading reveal">
+
+            <small>OUR COLLECTION</small>
+
+            <h2>Trending Products</h2>
+
+            <p>Explore our handpicked premium collection.</p>
+
+        </div>
+
+
+        <div class="row g-4" id="productContainer">
+
+
+            <!-- PRODUCT 1 -->
+
+            <div class="col-sm-6 col-lg-3 product-column reveal"
+                data-name="Premium Sneakers" data-category="fashion">
+
+                <div class="product-card">
+
+                    <span class="product-badge">BESTSELLER</span>
+
+                    <div class="product-image">
+
+                        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Premium Sneakers</h5>
+
+                        <p>Comfort meets modern design.</p>
+
+                        <div class="price">₹2,499
+                            <span class="old-price">₹3,499</span>
+                        </div>
+
+                        <button class="add-cart"
+    data-id="1"
+    data-name="Premium Sneakers"
+    data-price="2499">
+
+                            <i class="fas fa-shopping-bag me-2"></i>
+                            Add To Cart
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 2 -->
+
+            <div class="col-sm-6 col-lg-3 product-column reveal"
+                data-name="Wireless Headphones" data-category="electronics">
+
+                <div class="product-card">
+
+                    <span class="product-badge">NEW</span>
+
+                    <div class="product-image">
+
+                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Wireless Headphones</h5>
+
+                        <p>Experience immersive sound.</p>
+
+                        <div class="price">₹3,999
+                            <span class="old-price">₹4,999</span>
+                        </div>
+
+                        <button class="add-cart"
+    data-id="2"
+    data-name="Wireless Headphones"
+    data-price="3999">
+
+                            <i class="fas fa-shopping-bag me-2"></i>
+                            Add To Cart
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 3 -->
+
+            <div class="col-sm-6 col-lg-3 product-column reveal"
+                data-name="Classic Watch" data-category="accessories">
+
+                <div class="product-card">
+
+                    <div class="product-image">
+
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Classic Watch</h5>
+
+                        <p>Timeless elegance and style.</p>
+
+                        <div class="price">₹5,499</div>
+
+                        <button class="add-cart"
+    data-id="3"
+    data-name="Classic Watch"
+    data-price="5499">
+
+                            <i class="fas fa-shopping-bag me-2"></i>
+                            Add To Cart
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PRODUCT 4 -->
+
+            <div class="col-sm-6 col-lg-3 product-column reveal"
+                data-name="Premium Backpack" data-category="fashion">
+
+                <div class="product-card">
+
+                    <span class="product-badge">POPULAR</span>
+
+                    <div class="product-image">
+
+                        <img src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600">
+
+                    </div>
+
+                    <div class="product-info">
+
+                        <h5>Premium Backpack</h5>
+
+                        <p>Designed for everyday adventures.</p>
+
+                        <div class="price">₹1,899</div>
+
+                        <button class="add-cart"
+    data-id="4"
+    data-name="Premium Backpack"
+    data-price="1899">
+
+                            <i class="fas fa-shopping-bag me-2"></i>
+                            Add To Cart
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+    <!-- PROMO -->
+
+    <section class="promo">
+
+        <div class="container reveal">
+
+            <small style="color:var(--primary);letter-spacing:4px;">
+                LIMITED TIME COLLECTION
+            </small>
+
+            <h2 class="mt-4">
+                Make Every Moment <br>
+                <span>Extraordinary.</span>
+            </h2>
+
+            <p class="text-light mt-3">
+                Discover exclusive collections and amazing offers.
+            </p>
+
+            <a href="#products" class="primary-btn mt-3">
+                Shop Now <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- TESTIMONIALS -->
+
+    <section id="reviews">
+
+        <div class="section-heading reveal">
+
+            <small>WHAT PEOPLE SAY</small>
+
+            <h2>Customer Experiences</h2>
+
+            <p>Our customers make everything worthwhile.</p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-md-4 reveal">
+
+                <div class="testimonial-card">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "Amazing shopping experience! The quality,
+                        presentation and overall service are excellent."
+                    </p>
+
+                    <div class="customer">Rahul Kumar</div>
+
+                    <small class="text-secondary">Verified Customer</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4 reveal">
+
+                <div class="testimonial-card">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "Beautiful products and an incredibly smooth
+                        shopping experience. Definitely recommended!"
+                    </p>
+
+                    <div class="customer">Priya Sharma</div>
+
+                    <small class="text-secondary">Verified Customer</small>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4 reveal">
+
+                <div class="testimonial-card">
+
+                    <div class="stars">★★★★★</div>
+
+                    <p>
+                        "Great collection, excellent product quality
+                        and a very modern shopping experience."
+                    </p>
+
+                    <div class="customer">Arjun Kumar</div>
+
+                    <small class="text-secondary">Verified Customer</small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- NEWSLETTER -->
+
+    <section class="newsletter" id="contact">
+
+        <div class="reveal">
+
+            <small style="color:var(--primary);letter-spacing:3px;">
+                STAY CONNECTED
+            </small>
+
+            <h2 class="mt-3">Join The HAARAV Community</h2>
+
+            <p class="text-secondary mt-3">
+                Get exclusive offers, new arrivals and exciting updates.
+            </p>
+
+            <form id="newsletterForm" class="mt-4">
+
+                <input type="email" id="newsletterEmail"
+                    placeholder="Enter your email address" required>
+
+                <button class="primary-btn ms-2 mt-2 mt-md-0">
+                    Subscribe <i class="fas fa-arrow-right ms-2"></i>
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="row g-5">
+
+            <div class="col-md-4">
+
+                <h3>HAA<span>RAV.</span></h3>
+
+                <p class="mt-3">
+                    Redefining the shopping experience through
+                    innovation, quality and exceptional design.
+                </p>
+
+                <div class="social-icons mt-3">
+
+                    <i class="fab fa-instagram"></i>
+
+                    <i class="fab fa-facebook-f"></i>
+
+                    <i class="fab fa-x-twitter"></i>
+
+                    <i class="fab fa-linkedin-in"></i>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-6 col-md-2">
+
+                <h6>Explore</h6>
+
+                <p><a href="#home">Home</a></p>
+
+                <p><a href="#categories">Categories</a></p>
+
+                <p><a href="#products">Products</a></p>
+
+                <p><a href="#reviews">Reviews</a></p>
+
+            </div>
+
+
+            <div class="col-6 col-md-2">
+
+                <h6>Information</h6>
+
+                <p><a href="#">About Us</a></p>
+
+                <p><a href="#">Privacy Policy</a></p>
+
+                <p><a href="#">Terms & Conditions</a></p>
+
+                <p><a href="#">Shipping Policy</a></p>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <h6>Contact Us</h6>
+
+                <p><i class="fas fa-envelope me-2"></i> haarav.abi@gmail.com</p>
+
+                <p><i class="fas fa-phone me-2"></i> +91 98765 43210</p>
+
+                <p><i class="fas fa-location-dot me-2"></i> Chennai, India</p>
+
+            </div>
+
+        </div>
+
+        <hr class="border-secondary mt-5">
+
+        <p class="text-center mb-0">
+            © 2026 HAARAV. All Rights Reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- CART PANEL -->
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartPanel">
+
+        <div class="offcanvas-header">
+
+            <h5>Your Shopping Cart</h5>
+
+            <button class="btn-close btn-close-white"
+                data-bs-dismiss="offcanvas"></button>
+
+        </div>
+
+        <div class="offcanvas-body">
+
+            <div id="cartItems"></div>
+
+            <hr>
+
+            <h5>Total Amount</h5>
+
+            <div class="cart-total mb-4" id="cartTotal">
+                ₹0
+            </div>
+
+            <button class="primary-btn w-100" id="checkoutBtn">
+                Proceed To Checkout
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- TOAST -->
+
+    <div class="toast-message" id="toast">
+        Product Added Successfully!
+    </div>
+
+
+    <!-- BACK TO TOP -->
+
+    <button id="topBtn">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+
+    <!-- SCRIPTS -->
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+
+        // PRELOADER
+
+        $(window).on("load", function() {
+
+            setTimeout(function() {
+
+                $("#loader").fadeOut(700);
+
+            }, 700);
+
+        });
+
+
+        // NAVBAR SCROLL
+
+        $(window).scroll(function() {
+
+            if ($(this).scrollTop() > 50) {
+
+                $(".navbar").addClass("scrolled");
+
+                $("#topBtn").fadeIn();
+
+            } else {
+
+                $(".navbar").removeClass("scrolled");
+
+                $("#topBtn").fadeOut();
+
+            }
+
+        });
+
+
+        // BACK TO TOP
+
+        $("#topBtn").click(function() {
+
+            $("html, body").animate({
+                scrollTop: 0
+            }, 800);
+
+        });
+
+
+        // SMOOTH NAVIGATION
+
+        $('a[href^="#"]').on("click", function(e) {
+
+            let target = $(this).attr("href");
+
+            if ($(target).length) {
+
+                e.preventDefault();
+
+                $("html, body").animate({
+
+                    scrollTop: $(target).offset().top - 75
+
+                }, 800);
+
+                $(".navbar-collapse").collapse("hide");
+
+            }
+
+        });
+
+
+        // SCROLL REVEAL
+
+        function revealElements() {
+
+            $(".reveal").each(function() {
+
+                let windowHeight = $(window).height();
+
+                let elementTop = $(this).offset().top;
+
+                let elementVisible = 100;
+
+                if (elementTop < $(window).scrollTop() +
+                    windowHeight - elementVisible) {
+
+                    $(this).addClass("active");
+
+                }
+
+            });
+
+        }
+
+        $(window).on("scroll", revealElements);
+
+        revealElements();
+
+
+        // SEARCH
+
+        $("#searchIcon").click(function() {
+
+            $("#searchBox").css("display", "flex").hide().fadeIn(300);
+
+            $("#searchInput").focus();
+
+        });
+
+
+        $("#closeSearch").click(function() {
+
+            $("#searchBox").fadeOut(300);
+
+        });
+
+
+        $("#searchInput").on("keyup", function() {
+
+            let value = $(this).val().toLowerCase();
+
+            $(".product-column").each(function() {
+
+                let name = $(this).data("name").toLowerCase();
+
+                $(this).toggle(name.includes(value));
+
+            });
+
+            $("#searchBox").fadeOut(300);
+
+            if (value.length > 0) {
+
+                $("html, body").animate({
+
+                    scrollTop: $("#products").offset().top - 75
+
+                }, 500);
+
+            }
+
+        });
+
+
+        // SHOPPING CART
+
+        let cart = [];
+
+
+        function updateCart() {
+
+            let total = 0;
+
+            let count = 0;
+
+            let html = "";
+
+            cart.forEach(function(item, index) {
+
+                total += item.price * item.quantity;
+
+                count += item.quantity;
+
+                html += `
+
+                    <div class="cart-item d-flex justify-content-between align-items-center">
+
+                        <div>
+
+                            <h6>${item.name}</h6>
+
+                            <small>₹${item.price.toLocaleString("en-IN")} × ${item.quantity}</small>
+
+                        </div>
+
+                        <div>
+
+                            <button onclick="removeItem(${index})">
+
+                                <i class="fas fa-trash"></i>
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            });
+
+
+            if (cart.length === 0) {
+
+                html = '<p class="text-secondary">Your cart is empty.</p>';
+
+            }
+
+            $("#cartItems").html(html);
+
+            $("#cartTotal").text("₹" + total.toLocaleString("en-IN"));
+
+            $("#cartCount").text(count);
+
+        }
+
+
+    
+
+        // ADD TO CART
+
+$(".add-cart").click(function() {
+
+    let id = Number($(this).data("id"));
+
+    let name = $(this).data("name");
+
+    let price = Number($(this).data("price"));
+
+    let existing = cart.find(item => item.id === id);
+
+    if (existing) {
+
+        existing.quantity++;
+
+    } else {
+
+        cart.push({
+
+            id: id,
+
+            name: name,
+
+            price: price,
+
+            quantity: 1
+
+        });
+
+    }
+
+    updateCart();
+
+    showToast("Product Added To Cart!");
+
+});
+
+
+        // REMOVE CART ITEM
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            updateCart();
+
+        }
+
+
+        // TOAST
+
+        function showToast(message) {
+
+            $("#toast").text(message).addClass("show");
+
+            setTimeout(function() {
+
+                $("#toast").removeClass("show");
+
+            }, 2500);
+
+        }
+
+
+        // CHECKOUT
+
+        $("#checkoutBtn").click(function() {
+
+            if (cart.length === 0) {
+
+                showToast("Your cart is empty!");
+
+                return;
+
+            }
+
+            showToast("Checkout integration coming soon!");
+
+        });
+
+
+        // NEWSLETTER
+
+        $("#newsletterForm").submit(function(e) {
+
+            e.preventDefault();
+
+            let email = $("#newsletterEmail").val();
+
+            if (email) {
+
+                showToast("Thanks for subscribing!");
+
+                $("#newsletterEmail").val("");
+
+            }
+
+        });
+
+
+        // CATEGORY FILTER
+
+        $(".category-card").click(function() {
+
+            let category = $(this).find("h5").text().toLowerCase();
+
+            let categoryMap = {
+
+                "electronics": "electronics",
+
+                "fashion": "fashion",
+
+                "home living": "home",
+
+                "accessories": "accessories"
+
+            };
+
+            let filter = categoryMap[category];
+
+            $(".product-column").each(function() {
+
+                let productCategory = $(this).data("category");
+
+                $(this).toggle(
+
+                    filter === "home" ||
+
+                    productCategory === filter
+
+                );
+
+            });
+
+            $("html, body").animate({
+
+                scrollTop: $("#products").offset().top - 75
+
+            }, 600);
+
+        });
+
+
+    </script>
+    <script>
+    // HAARAV BACKEND CONNECTION
+
+    const API_URL = "http://localhost:5000";
+
+    async function loadProducts() {
+        try {
+            const response = await fetch(`${API_URL}/api/products`);
+
+            if (!response.ok) {
+                throw new Error("Could not fetch products");
+            }
+
+            const products = await response.json();
+            console.log("Products received:", products);
+        } catch (error) {
+            console.error("Backend connection failed:", error);
+        }
+    }
+
+    loadProducts();
+</script>
+<script>
+    // HAARAV CHECKOUT CONNECTION
+
+    $("#checkoutBtn").off("click").on("click", async function() {
+
+        if (cart.length === 0) {
+            showToast("Your cart is empty!");
+            return;
+        }
+
+        const customerName = prompt("Enter your name:");
+
+        if (!customerName || !customerName.trim()) {
+            showToast("Please enter your name.");
+            return;
+        }
+
+        const email = prompt("Enter your email:");
+
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+            showToast("Please enter a valid email.");
+            return;
+        }
+
+        try {
+
+            const response = await fetch(`${API_URL}/api/orders`, {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    customerName: customerName.trim(),
+                    email: email.trim(),
+
+                    items: cart.map(item => ({
+                        id: item.id,
+                        quantity: item.quantity
+                    }))
+                })
+            });
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Order failed");
+            }
+
+            alert(
+                "ORDER PLACED SUCCESSFULLY!\n\n" +
+                "Order ID: " + data.order.id +
+                "\nTotal: ₹" + data.order.total
+            );
+
+            cart.length = 0;
+            updateCart();
+
+        } catch (error) {
+
+            console.error(error);
+
+            alert("Checkout failed: " + error.message);
+
+        }
+
+    });
+
+</script>
+
+</body>
+
+</html>
