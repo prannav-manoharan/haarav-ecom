@@ -1977,23 +1977,57 @@ $(".add-cart").click(function() {
         });
 
 
-        // NEWSLETTER
+        // NEWSLETTER SUBSCRIPTION
 
-        $("#newsletterForm").submit(function(e) {
+$("#newsletterForm").on("submit", async function(e) {
 
-            e.preventDefault();
+    e.preventDefault();
 
-            let email = $("#newsletterEmail").val();
+    const email = $("#newsletterEmail").val().trim();
+    const button = $(this).find("button");
 
-            if (email) {
+    button.prop("disabled", true).html(
+        'Joining... <i class="fas fa-spinner fa-spin ms-2"></i>'
+    );
 
-                showToast("Thanks for subscribing!");
+    try {
 
-                $("#newsletterEmail").val("");
-
-            }
-
+        const response = await fetch(`${API_URL}/api/subscribe`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ email })
         });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+            throw new Error(data.message || "Subscription failed.");
+        }
+
+        $("#newsletterEmail").val("");
+
+        const communityModal = new bootstrap.Modal(
+            document.getElementById("communitySuccessModal")
+        );
+
+        communityModal.show();
+
+    } catch (error) {
+
+        console.error("Subscription error:", error);
+        showToast(error.message || "Unable to subscribe. Please try again.");
+
+    } finally {
+
+        button.prop("disabled", false).html(
+            'Subscribe <i class="fas fa-arrow-right ms-2"></i>'
+        );
+
+    }
+
+});
 
 
         // CATEGORY FILTER
@@ -2282,7 +2316,60 @@ $("#checkoutForm").on("submit", async function(event) {
         </div>
     </div>
 </div>
+<!-- HAARAV COMMUNITY SUCCESS MODAL -->
 
+<div class="modal fade" id="communitySuccessModal" tabindex="-1">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content order-success-card">
+
+            <div class="modal-body text-center p-5">
+
+                <div class="success-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+
+                <h2 class="success-title mt-4">
+                    WELCOME ABOARD!
+                </h2>
+
+                <p class="success-subtitle">
+                    YOU'RE NOW PART OF HAARAV.
+                </p>
+
+                <div class="success-divider"></div>
+
+                <h5 class="text-white">
+                    🎉 Welcome to the HAARAV Community!
+                </h5>
+
+                <p class="success-message mt-3">
+                    You've officially joined our community.
+                    Get ready for exclusive offers, exciting
+                    new arrivals and special updates.
+                </p>
+
+                <button type="button"
+                    class="btn success-shopping-btn mt-4"
+                    data-bs-dismiss="modal">
+
+                    CONTINUE EXPLORING
+                    <i class="fas fa-arrow-right ms-2"></i>
+
+                </button>
+
+                <p class="success-footer mt-4">
+                    HAARAV — STYLE THAT DEFINES YOU.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
 </body>
 
 </html>
