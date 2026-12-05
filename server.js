@@ -64,9 +64,30 @@ app.get("/api/products", (req, res) => {
 
 app.post("/api/orders", async (req, res) => {
 
-    const { customerName, email, items } = req.body;
+   const {
+    customerName,
+    email,
+    phone,
+    address,
+    city,
+    state,
+    pincode,
+    items
+} = req.body;
 
-    if (!customerName || !email || !Array.isArray(items) || items.length === 0) {
+    if (
+    !customerName ||
+    !email ||
+    !phone ||
+    !address ||
+    !city ||
+    !state ||
+    !pincode ||
+    !/^[0-9]{10}$/.test(phone) ||
+    !/^[0-9]{6}$/.test(pincode) ||
+    !Array.isArray(items) ||
+    items.length === 0
+) {
         return res.status(400).json({
             success: false,
             message: "Please provide valid order details."
@@ -100,13 +121,18 @@ app.post("/api/orders", async (req, res) => {
     );
 
     const order = {
-        id: Date.now(),
-        customerName,
-        email,
-        items: orderItems,
-        total,
-        status: "Pending"
-    };
+    id: Date.now(),
+    customerName,
+    email,
+    phone,
+    address,
+    city,
+    state,
+    pincode,
+    items: orderItems,
+    total,
+    status: "Pending"
+};
 
     orders.push(order);
 
@@ -143,6 +169,15 @@ ${productDetails}
 
 TOTAL AMOUNT: ₹${total}
 
+DELIVERY DETAILS:
+
+Name: ${customerName}
+Phone: ${phone}
+Address: ${address}
+City: ${city}
+State: ${state}
+PIN Code: ${pincode}
+
 ORDER STATUS: Pending
 
 Thank you for choosing HAARAV!
@@ -165,20 +200,33 @@ HAARAV Team
             subject: "HAARAV - New Order Received",
 
             text: `
-A new order has been received!
+A NEW ORDER HAS BEEN RECEIVED!
 
-Customer: ${customerName}
-Customer Email: ${email}
+CUSTOMER DETAILS
+
+Name: ${customerName}
+Email: ${email}
+Phone: ${phone}
+
+DELIVERY ADDRESS
+
+Address: ${address}
+City: ${city}
+State: ${state}
+PIN Code: ${pincode}
+
+ORDER DETAILS
 
 Order ID: ${order.id}
-
-Products:
 
 ${productDetails}
 
 Total Amount: ₹${total}
 
 Status: Pending
+
+HAARAV ADMIN NOTIFICATION
+`
             `
 
         });
