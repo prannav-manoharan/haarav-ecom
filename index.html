@@ -2015,6 +2015,66 @@ $("#closeCheckout").click(function() {
 });
 
 </script>
+// SUBMIT CHECKOUT FORM
+
+$("#checkoutForm").on("submit", async function(event) {
+
+    event.preventDefault();
+
+    const button = $(this).find('button[type="submit"]');
+
+    button.prop("disabled", true).text("Placing Order...");
+
+    const orderData = {
+        customerName: $("#customerName").val(),
+        email: $("#customerEmail").val(),
+        phone: $("#customerPhone").val(),
+        address: $("#customerAddress").val(),
+        city: $("#customerCity").val(),
+        state: $("#customerState").val(),
+        pincode: $("#customerPincode").val(),
+        items: cart
+    };
+
+    try {
+
+        const response = await fetch(`${API_URL}/api/orders`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(orderData)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Order failed.");
+        }
+
+        if (data.emailSent) {
+            alert("Order placed successfully! Confirmation emails have been sent.");
+        } else {
+            alert("Order placed, but email delivery failed. Please contact HAARAV.");
+        }
+
+        $("#checkoutForm")[0].reset();
+
+    } catch (error) {
+
+        console.error("Checkout error:", error);
+
+        alert("Unable to place your order: " + error.message);
+
+    } finally {
+
+        button.prop("disabled", false).html(
+            'Place Order <i class="fas fa-arrow-right ms-2"></i>'
+        );
+
+    }
+
+});
 
 </body>
 
