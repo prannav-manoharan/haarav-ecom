@@ -267,21 +267,27 @@ app.post("/api/subscribe", async (req, res) => {
 
     try {
 
-        await transporter.sendMail({
+        const mailInfo = await transporter.sendMail({
 
-            from: process.env.EMAIL_USER,
+    from: process.env.EMAIL_USER,
 
-            to: process.env.EMAIL_USER,
+    to: process.env.EMAIL_USER,
 
-            subject: "HAARAV - New Community Subscriber",
+    subject: "HAARAV - New Community Subscriber",
 
-            text: `A NEW PERSON HAS JOINED THE HAARAV COMMUNITY!
+    text: `A NEW PERSON HAS JOINED THE HAARAV COMMUNITY!
 
 Subscriber Email: ${email}
 
 HAARAV COMMUNITY NOTIFICATION`
 
-        });
+});
+
+console.log("NEWSLETTER EMAIL RESULT:", {
+    messageId: mailInfo.messageId,
+    accepted: mailInfo.accepted,
+    rejected: mailInfo.rejected
+});
 
         return res.status(200).json({
             success: true,
