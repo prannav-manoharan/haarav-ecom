@@ -252,6 +252,54 @@ HAARAV ADMIN NOTIFICATION
     });
 
 });
+// HAARAV COMMUNITY NEWSLETTER SUBSCRIPTION
+
+app.post("/api/subscribe", async (req, res) => {
+
+    const email = String(req.body?.email || "").trim().toLowerCase();
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        return res.status(400).json({
+            success: false,
+            message: "Please enter a valid email address."
+        });
+    }
+
+    try {
+
+        await transporter.sendMail({
+
+            from: process.env.EMAIL_USER,
+
+            to: process.env.EMAIL_USER,
+
+            subject: "HAARAV - New Community Subscriber",
+
+            text: `A NEW PERSON HAS JOINED THE HAARAV COMMUNITY!
+
+Subscriber Email: ${email}
+
+HAARAV COMMUNITY NOTIFICATION`
+
+        });
+
+        return res.status(200).json({
+            success: true,
+            message: "Successfully joined the HAARAV community."
+        });
+
+    } catch (error) {
+
+        console.error("Newsletter notification email failed:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to complete your subscription. Please try again."
+        });
+
+    }
+
+});
 
 // VIEW ORDERS
 
