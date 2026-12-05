@@ -2013,8 +2013,6 @@ $("#closeCheckout").click(function() {
     });
 
 });
-
-</script>
 // SUBMIT CHECKOUT FORM
 
 $("#checkoutForm").on("submit", async function(event) {
@@ -2054,16 +2052,17 @@ $("#checkoutForm").on("submit", async function(event) {
 
         if (data.emailSent) {
             alert("Order placed successfully! Confirmation emails have been sent.");
+            cart = [];
+            updateCart();
+            $("#checkoutForm")[0].reset();
+            $("#checkoutPage").fadeOut(300);
         } else {
-            alert("Order placed, but email delivery failed. Please contact HAARAV.");
+            alert("Order placed, but email delivery failed.");
         }
-
-        $("#checkoutForm")[0].reset();
 
     } catch (error) {
 
         console.error("Checkout error:", error);
-
         alert("Unable to place your order: " + error.message);
 
     } finally {
@@ -2075,6 +2074,9 @@ $("#checkoutForm").on("submit", async function(event) {
     }
 
 });
+
+</script>
+
 
 </body>
 
