@@ -779,6 +779,120 @@
         padding: 20px 12px;
     }
 }
+/* HAARAV ORDER SUCCESS UI */
+
+.order-success-card {
+    background: #080b12;
+    color: #ffffff;
+    border: 1px solid rgba(163, 255, 95, 0.25);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 70px rgba(0, 0, 0, 0.6);
+}
+
+.success-icon {
+    width: 85px;
+    height: 85px;
+    margin: auto;
+    background: rgba(163, 255, 95, 0.12);
+    border: 2px solid #a3ff5f;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #a3ff5f;
+    font-size: 38px;
+    box-shadow: 0 0 30px rgba(163, 255, 95, 0.2);
+}
+
+.success-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.success-subtitle {
+    color: #a3ff5f;
+    font-size: 14px;
+}
+
+.success-divider {
+    width: 55px;
+    height: 3px;
+    background: #a3ff5f;
+    margin: 22px auto;
+    border-radius: 10px;
+}
+
+.success-message {
+    color: #aab1bd;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.success-details {
+    background: #111722;
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 25px;
+    text-align: left;
+}
+
+.success-details div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #252d3a;
+}
+
+.success-details div:last-child {
+    border-bottom: none;
+}
+
+.success-details span {
+    color: #929baa;
+    font-size: 13px;
+}
+
+.success-details strong {
+    font-size: 13px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.success-shopping-btn {
+    background: #a3ff5f;
+    color: #080b12;
+    font-weight: 800;
+    padding: 14px 25px;
+    border-radius: 10px;
+    width: 100%;
+    transition: 0.3s;
+}
+
+.success-shopping-btn:hover {
+    background: #ffffff;
+    color: #080b12;
+    transform: translateY(-2px);
+}
+
+.success-footer {
+    color: #697384;
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 576px) {
+    .order-success-card {
+        border-radius: 18px;
+    }
+
+    .success-title {
+        font-size: 25px;
+    }
+}
 
     </style>
 
@@ -2050,15 +2164,43 @@ $("#checkoutForm").on("submit", async function(event) {
             throw new Error(data.message || "Order failed.");
         }
 
-        if (data.emailSent) {
-            alert("Order placed successfully! Confirmation emails have been sent.");
-            cart = [];
-            updateCart();
-            $("#checkoutForm")[0].reset();
-            $("#checkoutPage").fadeOut(300);
-        } else {
-            alert("Order placed, but email delivery failed.");
-        }
+        if (data.success) {
+
+    // UPDATE SUCCESS MODAL DETAILS
+    $("#successOrderId").text(data.order.id);
+
+    $("#successOrderTotal").text(
+        "₹" + data.order.total.toLocaleString("en-IN")
+    );
+
+    // UPDATE EMAIL MESSAGE
+    if (data.emailSent) {
+        $(".success-message").text(
+            "Your order has been successfully received. Confirmation emails have been sent."
+        );
+    } else {
+        $(".success-message").text(
+            "Your order has been successfully received. However, email delivery could not be completed."
+        );
+    }
+
+    // CLEAR CART
+    cart = [];
+    updateCart();
+
+    $("#checkoutForm")[0].reset();
+
+    // CLOSE CHECKOUT PAGE
+    $("#checkoutPage").fadeOut(300);
+
+    // SHOW PROFESSIONAL SUCCESS MODAL
+    const successModal = new bootstrap.Modal(
+        document.getElementById("orderSuccessModal")
+    );
+
+    successModal.show();
+
+}
 
     } catch (error) {
 
@@ -2076,7 +2218,70 @@ $("#checkoutForm").on("submit", async function(event) {
 });
 
 </script>
+<!-- HAARAV ORDER SUCCESS MODAL -->
 
+<div class="modal fade" id="orderSuccessModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content order-success-card">
+
+            <div class="modal-body text-center p-5">
+
+                <div class="success-icon">
+                    <i class="fas fa-check"></i>
+                </div>
+
+                <h2 class="success-title mt-4">
+                    ORDER PLACED!
+                </h2>
+
+                <p class="success-subtitle">
+                    Thank you for shopping with HAARAV.
+                </p>
+
+                <div class="success-divider"></div>
+
+                <p class="success-message">
+                    Your order has been successfully received.
+                    We've sent a confirmation email with your order details.
+                </p>
+
+                <div class="success-details">
+
+                    <div>
+                        <span>Order ID</span>
+                        <strong id="successOrderId">---</strong>
+                    </div>
+
+                    <div>
+                        <span>Total Amount</span>
+                        <strong id="successOrderTotal">₹0</strong>
+                    </div>
+
+                    <div>
+                        <span>Order Status</span>
+                        <strong class="text-success">Confirmed</strong>
+                    </div>
+
+                </div>
+
+                <button type="button"
+                    class="btn success-shopping-btn mt-4"
+                    data-bs-dismiss="modal">
+
+                    CONTINUE SHOPPING
+                    <i class="fas fa-arrow-right ms-2"></i>
+
+                </button>
+
+                <p class="success-footer mt-4">
+                    HAARAV — STYLE THAT DEFINES YOU.
+                </p>
+
+            </div>
+
+        </div>
+    </div>
+</div>
 
 </body>
 
